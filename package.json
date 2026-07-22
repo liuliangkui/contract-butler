@@ -1,0 +1,98 @@
+{
+  "name": "ai-butler",
+  "private": true,
+  "version": "1.0.0",
+  "description": "AI管家 - 企业级合同台账、收付核销与容差平账系统（完全离线运行）",
+  "author": "AI管家 Team",
+  "type": "module",
+  "main": "electron.cjs",
+  "scripts": {
+    "dev": "node --import tsx server.ts",
+    "build:client": "vite build",
+    "build:server": "esbuild server.ts --bundle --platform=node --format=cjs --external:esbuild --sourcemap --outfile=dist/server.cjs",
+    "build": "npm run build:client && npm run build:server",
+    "start": "node dist/server.cjs",
+    "clean": "rm -rf dist dist-desktop",
+    "lint": "tsc --noEmit",
+    "electron:dev": "npm run build && electron .",
+    "package:mac": "npm run build && electron-builder --mac --config",
+    "package:win": "npm run build && electron-builder --win"
+  },
+  "dependencies": {
+    "@google/genai": "^2.4.0",
+    "@tailwindcss/vite": "^4.1.14",
+    "@vitejs/plugin-react": "^5.0.4",
+    "dotenv": "^17.2.3",
+    "express": "^4.21.2",
+    "lucide-react": "^0.546.0",
+    "motion": "^12.23.24",
+    "pinyin-pro": "^3.28.1",
+    "react": "^19.0.1",
+    "react-dom": "^19.0.1",
+    "recharts": "^3.9.2",
+    "vite": "^6.2.3"
+  },
+  "devDependencies": {
+    "@types/node": "^22.14.0",
+    "autoprefixer": "^10.4.21",
+    "esbuild": "^0.25.0",
+    "tailwindcss": "^4.1.14",
+    "tsx": "^4.21.0",
+    "typescript": "~5.8.2",
+    "vite": "^6.2.3",
+    "@types/express": "^4.17.21",
+    "electron": "^31.0.0",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.saas.ai-butler",
+    "productName": "AI管家",
+    "directories": {
+      "output": "dist-desktop"
+    },
+    "extraMetadata": {
+      "main": "electron.cjs"
+    },
+    "files": [
+      "dist/**/*",
+      "electron.cjs",
+      "preload.cjs",
+      "package.json"
+    ],
+    "asar": true,
+    "mac": {
+      "icon": "assets/icon.png",
+      "target": [
+        { "target": "dmg", "arch": ["x64", "arm64"] }
+      ],
+      "category": "public.app-category.business",
+      "hardenedRuntime": true,
+      "gatekeeperAssess": false
+    },
+    "dmg": {
+      "icon": "assets/icon.png",
+      "title": "AI管家",
+      "contents": [
+        { "x": 130, "y": 220, "type": "file" },
+        { "x": 410, "y": 220, "type": "link", "path": "/Applications" }
+      ]
+    },
+    "win": {
+      "icon": "assets/icon.ico",
+      "target": [
+        { "target": "nsis", "arch": ["x64"] }
+      ],
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "installerIcon": "assets/icon.ico",
+      "uninstallerIcon": "assets/icon.ico",
+      "installerHeaderIcon": "assets/icon.ico",
+      "createDesktopShortcut": true,
+      "shortcutName": "AI管家"
+    },
+    "npmRebuild": false
+  }
+}
